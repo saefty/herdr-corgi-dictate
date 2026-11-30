@@ -68,6 +68,28 @@ only, the command `terminal.paste`, and runs `python3`, `ffmpeg` and parakeet-ml
   shared-state writes happen on show, use and dismiss, never inside `render` (they re-render every mod).
 - Herdr gives mods no text-cursor position, so the hint sits in the float at the bottom, near the prompt line.
 
+## Behavior to preserve
+
+These must still work after any change. The chat bar's mic and other mods use the keys below (PROVIDERS.md has the
+details).
+
+- `dictate.toggle` starts a recording and stops it again, and `dictate.cancel` and ✕ stop without typing anything.
+- The sample key stays `cmd-shift-m` for `dictate.toggle` in `global`.
+- The text is pasted into the focused terminal without Enter, and it stays on the clipboard with a toast when no
+  terminal has focus.
+- The clipboard text the person had before is restored after the paste if the clipboard still holds the dictation.
+- The text is always one line, without line breaks or control characters.
+- Speech is transcribed on the Mac, and only the model's first download uses the network.
+- `dictate.api` is `{version: 1, ready, hint}` from the start and `null` when the last copy closes.
+- `dictate.state` keeps its shape `{status, id, since}` with the statuses `idle`, `starting`, `recording` and
+  `transcribing`.
+- `dictate.request` takes the actions `toggle`, `start`, `stop` and `cancel`, and is set back to `null` once taken.
+- A request with `reply` gets `{...value, text}` at `reply.key`, with the sender's value unchanged and nothing typed.
+- A missing program is reported as a hint with the install command, never as an error.
+- Nothing keeps running: ffmpeg stops at `maxSeconds`, the worker exits after one job, and closing the copy cancels
+  a recording.
+- The onboarding hint stays within its limits and never shows again after ×.
+
 **Done when:** `herdr-app check mods/dictate` passes; `node --test mods/dictate/test_route.mjs mods/dictate/test_hint.mjs` passes; `python3
 mods/dictate/voice.py transcribe hello.wav <config>` on a `say`-generated file prints `{"ok": true, "text": "Hello
 world…"}` and leaves no `voice.py worker` process; with the float in the layout and the key bound, pressing it shows

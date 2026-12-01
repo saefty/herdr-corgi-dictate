@@ -1,8 +1,6 @@
 # Corgi · Dictate for Herdr
 
-<h3 align="center">Talk to your agents instead of typing. Press a key, speak, press it again: the text is transcribed on your Mac and lands at your cursor, ready to edit before you send it.</h3>
-
-<p align="center"><img src="preview.png" width="88%" alt="Two steps in Claude Code. 1, Speak: the agent asks a question and a float at the bottom shows Recording 0:07 with Stop. 2, Edit, then send: the dictated answer, Use the 08:00 schedule from infra/main.tf and drop the 24 h timer., sits in the prompt line, not sent yet." /></p>
+<p align="center"><img src="docs/screenshots/hero.webp" width="100%" alt="Corgi Dictate: a Herdr window with the float Recording 0:12, Stop and ✕ at the bottom, in front of a window with the notice Dictation isn't set up and the install commands" /></p>
 
 <p align="center"><sub>✓&nbsp;Free,&nbsp;MIT &nbsp;·&nbsp; ✓&nbsp;Runs&nbsp;locally &nbsp;·&nbsp; ✓&nbsp;herdr-app&nbsp;0.1.14+</sub></p>
 
@@ -14,7 +12,36 @@ your Mac and pasted where your cursor is, without pressing Enter. You read it, f
 macOS only. Nothing leaves the machine: ffmpeg records, [parakeet-mlx](https://github.com/senstella/parakeet-mlx)
 transcribes on Apple Silicon, and the model detects the language by itself.
 
-## Use cases
+Every picture on this page is the real app in a test window with invented data. The microphone stays off there: a
+stand-in answers for the recorder, so the pictures show the states the commands lead to, not a real dictation.
+
+## The tour
+
+### Speak, then edit
+
+**Can I talk to my agent instead of typing?** Press ⌘⇧M and speak. A small float at the bottom counts the time;
+press ⌘⇧M again or Stop.
+
+![A Herdr window with a shell in ~/code/bookshelf and, at the bottom of the terminal, the float: a red dot, Recording 0:12, Stop and ✕](docs/screenshots/recording.webp)
+
+- After you stop, the float shows "Transcribing…" and the text is pasted into the focused terminal as one line,
+  never with Enter. Your previous clipboard text is put back.
+- ✕ cancels: nothing is typed.
+- A worker loads the model while you speak, so only the transcription itself is left after you stop.
+
+### When something is missing
+
+**What if ffmpeg or parakeet-mlx is missing?** The key tells you what to install instead of failing quietly.
+
+![A Herdr window with the notice Dictation isn't set up: Dictation needs: brew install ffmpeg · uv tool install parakeet-mlx](docs/screenshots/setup.webp)
+
+- The hint names only what is missing, with the command to install it. The chat bar's mic tooltip says the same.
+- The mod never installs anything itself.
+- Nothing keeps running: recording stops at `maxSeconds`, and the worker exits after one transcription.
+
+## More
+
+### Use cases
 
 - **A long prompt for an agent.** Explain the bug the way you would to a colleague; the words land in Claude Code's
   input, ready to edit. Nothing is submitted until you press Enter.
@@ -23,7 +50,7 @@ transcribes on Apple Silicon, and the model detects the language by itself.
 - **A shell command you can say faster than type.** It lands on the prompt line; you check it before running it.
 - **Your own mod.** It can ask for a recording and get the text back instead of having it typed.
 
-## Features
+### Features
 
 - One key to start and stop (`dictate.toggle`, ⌘⇧M in the sample `keys.json`). While recording a small float at the
   bottom shows a pulsing dot and the time, with Stop and ✕ (cancel, nothing typed). Then "Transcribing…", then it
@@ -41,7 +68,6 @@ transcribes on Apple Silicon, and the model detects the language by itself.
 - Missing ffmpeg or parakeet-mlx: a toast (and the chat bar's mic tooltip) says what to install. It never installs
   anything itself.
 
-<p align="center"><img src="docs/screenshots/walkthrough.gif" width="70%" alt="Walkthrough: press ⌘⇧M, the float counts up while recording, shows Transcribing…, then the text appears in the agent's prompt line" /></p>
 
 ## Requirements
 

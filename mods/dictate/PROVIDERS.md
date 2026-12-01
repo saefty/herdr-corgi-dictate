@@ -8,7 +8,7 @@ Dictate works on its own: a key records, the same key transcribes, and the text 
 terminal without Enter. Other mods can ask for a recording through shared state and get the text back instead.
 Dictate never reads another mod's files.
 
-## 1. Is it there: `dictate.api`
+## 1. Availability: `dictate.api`
 
 ```js
 const api = shared("dictate.api"); // {version: 1, ready: true, hint: null}
@@ -39,7 +39,7 @@ setShared("dictate.request", {
 The chat bar's mic uses `reply: {key: "chatbar.request", value: {action: "draft", terminal, append: true}}`, so the
 text lands in that bubble's reply field.
 
-## 3. What it is doing: `dictate.state`
+## 3. Status: `dictate.state`
 
 `{status: "idle" | "starting" | "recording" | "transcribing", id, since}`: `id` is the request's (`"key"` for the
 key), `since` when recording started (ms). Use it to show your own recording state.

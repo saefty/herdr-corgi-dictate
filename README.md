@@ -12,12 +12,12 @@ your Mac and pasted where your cursor is, without pressing Enter. You read it, f
 macOS only. Nothing leaves the machine: ffmpeg records, [parakeet-mlx](https://github.com/senstella/parakeet-mlx)
 transcribes on Apple Silicon, and the model detects the language by itself.
 
-Every picture on this page is the real app in a test window with invented data. The microphone stays off there: a
-stand-in answers for the recorder, so the pictures show the states the commands lead to, not a real dictation.
+The screenshots on this page show the app in a test window with invented data. The microphone stays off there: a
+stand-in answers for the recorder, so each screenshot shows the state a command leads to, without a real dictation.
 
-## The tour
+## What it does
 
-### Speak, then edit
+### Dictate into the focused terminal
 
 **Can I talk to my agent instead of typing?** Press ⌘⇧M and speak. A small float at the bottom counts the time;
 press ⌘⇧M again or Stop.
@@ -29,9 +29,9 @@ press ⌘⇧M again or Stop.
 - ✕ cancels: nothing is typed.
 - A worker loads the model while you speak, so only the transcription itself is left after you stop.
 
-### When something is missing
+### Missing ffmpeg or parakeet-mlx
 
-**What if ffmpeg or parakeet-mlx is missing?** The key tells you what to install instead of failing quietly.
+If a program is missing, the key shows what to install.
 
 ![A Herdr window with the notice Dictation isn't set up: Dictation needs: brew install ffmpeg · uv tool install parakeet-mlx](docs/screenshots/setup.webp)
 
@@ -39,14 +39,14 @@ press ⌘⇧M again or Stop.
 - The mod never installs anything itself.
 - Nothing keeps running: recording stops at `maxSeconds`, and the worker exits after one transcription.
 
-## More
+## Details
 
 ### Use cases
 
 - **A long prompt for an agent.** Explain the bug the way you would to a colleague; the words land in Claude Code's
   input, ready to edit. Nothing is submitted until you press Enter.
 - **Answering an agent from the chat bar.** With the [chat bar](https://github.com/saefty/herdr-corgi-chatbar) installed,
-  each reply field has a mic: click, speak, click. The text is appended to that bubble's field.
+  each reply field has a mic: click it, speak, and click it again. The text is appended to that bubble's field.
 - **A shell command you can say faster than type.** It lands on the prompt line; you check it before running it.
 - **Your own mod.** It can ask for a recording and get the text back instead of having it typed.
 
@@ -67,7 +67,6 @@ press ⌘⇧M again or Stop.
   `maxSeconds`, and cancel or closing Herdr stops both.
 - Missing ffmpeg or parakeet-mlx: a toast (and the chat bar's mic tooltip) says what to install. It never installs
   anything itself.
-
 
 ## Requirements
 
@@ -132,8 +131,8 @@ Without touching code:
 - **Where the float shows:** `edge` and `align` in the floating block, and only in the layouts you add it to.
 - **A mic in the chat bar's reply fields:** install the [chat bar](https://github.com/saefty/herdr-corgi-chatbar).
 
-Changed the code itself? Your edits survive `corgi update`: Corgi merges your version, the old release and the new
-one. `corgi diff dictate` shows what you changed, and `corgi resolve dictate` helps when an update and your edit
+If you change the code itself, your edits survive `corgi update`: Corgi merges your version with the old and the
+new release. `corgi diff dictate` shows what you changed, and `corgi resolve dictate` helps when an update and your edit
 touch the same lines.
 
 ## Tests
